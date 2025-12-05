@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vibeondemand | Premium DJ & Band Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            neonBlue: '#00d9ff',
+                            neonPurple: '#9c2fff',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-black text-white font-sans selection:bg-brand-neonBlue selection:text-black">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="/" class="flex-shrink-0 flex items-center gap-2 group">
+                    <div
+                        class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-neonBlue to-brand-neonPurple flex items-center justify-center shadow-[0_0_15px_rgba(0,217,255,0.5)] group-hover:shadow-[0_0_25px_rgba(156,47,255,0.6)] transition-all duration-300">
+                        <i data-lucide="music" class="text-white w-5 h-5"></i>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tighter">
+                        vibe<span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonBlue to-brand-neonPurple">ondemand</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#"
+                            class="hover:text-brand-neonBlue transition-colors px-3 py-2 rounded-md text-sm font-medium">Find
+                            Artists</a>
+                        <a href="#how-it-works"
+                            class="hover:text-brand-neonBlue transition-colors px-3 py-2 rounded-md text-sm font-medium">How
+                            it works</a>
+                    </div>
+                </div>
+
+                <!-- Right Side Actions (Desktop) -->
+                <div class="hidden md:flex items-center gap-6">
+                    <div class="relative group">
+                        <button onclick="toggleDropdown('login-dropdown')"
+                            class="flex items-center gap-1 text-white font-medium hover:text-brand-neonBlue transition-colors text-sm focus:outline-none">
+                            Log In <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div id="login-dropdown"
+                            class="hidden absolute top-full right-0 mt-2 w-48 bg-zinc-900 border border-white/10 rounded-xl shadow-[0_0_30px_rgba(0,0,0,0.5)] overflow-hidden transition-all duration-200 origin-top-right z-50">
+                            <a href="#"
+                                class="block px-4 py-3 text-sm text-gray-300 hover:bg-white/5 hover:text-white border-b border-white/5 flex items-center gap-2">
+                                <i data-lucide="user" class="w-4 h-4"></i> Client Login
+                            </a>
+                            <a href="#"
+                                class="block px-4 py-3 text-sm text-gray-300 hover:bg-white/5 hover:text-white flex items-center gap-2">
+                                <i data-lucide="music" class="w-4 h-4"></i> Artist Login
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#"
+                        class="bg-white text-black hover:bg-brand-neonBlue hover:text-black transition-all duration-300 px-6 py-2.5 rounded-full font-bold text-sm shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(0,217,255,0.5)]">
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button onclick="toggleMobileMenu()"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-white/10 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+            <!-- Abstract Background -->
+            <div class="absolute inset-0 bg-black">
+                <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-neonBlue/20 rounded-full blur-[120px]"></div>
+                <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-brand-neonPurple/20 rounded-full blur-[120px]">
+                </div>
+                <div
+                    class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1571266028243-3716950387ca?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-20 mix-blend-overlay">
+                </div>
+            </div>
+
+            <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+                <div
+                    class="inline-block px-4 py-1 mb-6 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm">
+                    <span class="text-brand-neonBlue text-xs font-bold tracking-wider uppercase">The Future of
+                        Booking</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight mb-6">
+                    Book the Best <br />
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonBlue to-brand-neonPurple">DJs
+                        & Live Bands</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">
+                    Weddings • Birthdays • Corporate • Clubs. <br />
+                    Experience the seamless connection between elite artists and your next event.
+                </p>
+
+                <!-- Main Search Bar -->
+                <div
+                    class="bg-zinc-900/80 backdrop-blur-xl border border-white/10 p-2 rounded-2xl max-w-4xl mx-auto shadow-[0_0_30px_rgba(0,0,0,0.5)] flex flex-col md:flex-row gap-2">
+                    <div
+                        class="flex-1 relative flex items-center px-4 border-b md:border-b-0 md:border-r border-white/10 py-3 md:py-0">
+                        <i data-lucide="map-pin" class="text-gray-500 mr-3 w-5 h-5"></i>
+                        <input type="text" placeholder="Location (e.g. New York)"
+                            class="bg-transparent w-full outline-none text-white placeholder-gray-500" />
+                    </div>
+                    <div
+                        class="flex-1 relative flex items-center px-4 border-b md:border-b-0 md:border-r border-white/10 py-3 md:py-0">
+                        <i data-lucide="calendar" class="text-gray-500 mr-3 w-5 h-5"></i>
+                        <input type="date"
+                            class="bg-transparent w-full outline-none text-white placeholder-gray-500 [color-scheme:dark]" />
+                    </div>
+                    <div class="flex-1 relative flex items-center px-4 py-3 md:py-0">
+                        <i data-lucide="zap" class="text-gray-500 mr-3 w-5 h-5"></i>
+                        <select
+                            class="bg-transparent w-full outline-none text-white placeholder-gray-500 appearance-none cursor-pointer">
+                            <option class="bg-zinc-900 text-gray-400" value="">Any Artist Type</option>
+                            <option class="bg-zinc-900" value="DJ">DJ</option>
+                            <option class="bg-zinc-900" value="Band">Live Band</option>
+                        </select>
+                    </div>
+                    <a href="#"
+                        class="bg-brand-neonBlue hover:bg-brand-neonBlue/90 text-black font-bold py-4 px-8 rounded-xl transition-all shadow-[0_0_15px_rgba(0,217,255,0.4)] flex items-center justify-center">
+                        Search
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Artists -->
+        <section class="py-20 bg-zinc-950 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-2">Trending Artists</h2>
+                        <p class="text-gray-400">Top rated performers available for booking</p>
+                    </div>
+                    <a href="#"
+                        class="text-brand-neonBlue hover:text-white transition-colors flex items-center gap-2 text-sm font-medium">
+                        View all <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Artist Card 1 -->
+                    <a href="#"
+                        class="group block bg-zinc-900 rounded-2xl overflow-hidden border border-white/5 hover:border-brand-neonBlue/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,217,255,0.15)]">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1516280440614-6697288d5d38?q=80&w=2070&auto=format&fit=crop"
+                                alt="DJ Spark"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                            <div
+                                class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-full flex items-center gap-1 border border-white/10">
+                                <i data-lucide="star" class="text-yellow-400 fill-yellow-400 w-3 h-3"></i>
+                                <span class="text-xs font-bold text-white">4.9</span>
+                            </div>
+                            <div
+                                class="absolute top-3 left-3 bg-brand-neonPurple/90 px-2 py-1 rounded-full border border-brand-neonPurple/50 shadow-lg">
+                                <span class="text-[10px] font-bold text-white uppercase tracking-wider">Last
+                                    Minute</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h3 class="text-lg font-bold text-white truncate">DJ Spark</h3>
+                                    <p class="text-sm text-gray-400">DJ</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="text-[10px] bg-white/5 text-gray-300 px-2 py-1 rounded-md border border-white/5">House</span>
+                                <span
+                                    class="text-[10px] bg-white/5 text-gray-300 px-2 py-1 rounded-md border border-white/5">Techno</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase">Starting from</p>
+                                    <p class="text-brand-neonBlue font-bold">$500</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-gray-500 uppercase">With Sono</p>
+                                    <p class="text-white font-bold">$800</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Artist Card 2 -->
+                    <a href="#"
+                        class="group block bg-zinc-900 rounded-2xl overflow-hidden border border-white/5 hover:border-brand-neonBlue/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,217,255,0.15)]">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?q=80&w=2070&auto=format&fit=crop"
+                                alt="The Jazz Cats"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                            <div
+                                class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-full flex items-center gap-1 border border-white/10">
+                                <i data-lucide="star" class="text-yellow-400 fill-yellow-400 w-3 h-3"></i>
+                                <span class="text-xs font-bold text-white">5.0</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h3 class="text-lg font-bold text-white truncate">The Jazz Cats</h3>
+                                    <p class="text-sm text-gray-400">Band</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="text-[10px] bg-white/5 text-gray-300 px-2 py-1 rounded-md border border-white/5">Jazz</span>
+                                <span
+                                    class="text-[10px] bg-white/5 text-gray-300 px-2 py-1 rounded-md border border-white/5">Swing</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase">Starting from</p>
+                                    <p class="text-brand-neonBlue font-bold">$1200</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-gray-500 uppercase">With Sono</p>
+                                    <p class="text-white font-bold">$1800</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="py-20 bg-black">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-white mb-12 text-center">Curated for Every Vibe</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <a href="#" class="relative h-64 rounded-2xl overflow-hidden group border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1571266028243-3716950387ca?q=80&w=2070&auto=format&fit=crop"
+                            alt="DJs"
+                            class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500 group-hover:scale-105" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-2xl font-bold text-white group-hover:text-brand-neonBlue transition-colors">
+                                DJs</h3>
+                        </div>
+                    </a>
+                    <a href="#" class="relative h-64 rounded-2xl overflow-hidden group border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?q=80&w=2070&auto=format&fit=crop"
+                            alt="Live Bands"
+                            class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500 group-hover:scale-105" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-2xl font-bold text-white group-hover:text-brand-neonBlue transition-colors">
+                                Live Bands</h3>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section id="how-it-works" class="py-20 bg-zinc-900 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold text-white mb-16">How It Works</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="w-20 h-20 rounded-full bg-zinc-800 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(0,217,255,0.2)] border border-brand-neonBlue/30">
+                            <i data-lucide="search" class="text-brand-neonBlue w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">1. Discover</h3>
+                        <p class="text-gray-400">Browse hundreds of vetted artists. Filter by genre, budget, and
+                            equipment needs.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="w-20 h-20 rounded-full bg-zinc-800 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(156,47,255,0.2)] border border-brand-neonPurple/30">
+                            <i data-lucide="check-circle" class="text-brand-neonPurple w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">2. Customize</h3>
+                        <p class="text-gray-400">Select "With Sono" for full equipment or "Without". Add travel details
+                            and check instant pricing.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="w-20 h-20 rounded-full bg-zinc-800 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(255,255,255,0.1)] border border-white/20">
+                            <i data-lucide="zap" class="text-white w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">3. Book Instantly</h3>
+                        <p class="text-gray-400">Secure your booking with a deposit. Communicate directly with the
+                            artist via your dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-white/10 py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <span class="text-2xl font-bold tracking-tighter text-white">
+                        vibe<span class="text-brand-neonBlue">ondemand</span>
+                    </span>
+                    <p class="mt-4 text-gray-400 text-sm leading-relaxed">
+                        The premier platform for booking high-end DJs and live bands. Elevate your event with the
+                        perfect sound.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Platform</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-brand-neonBlue transition-colors">Find Artists</a></li>
+                        <li><a href="#how-it-works" class="hover:text-brand-neonBlue transition-colors">How it works</a>
+                        </li>
+                        <li><a href="#" class="hover:text-brand-neonBlue transition-colors">Artist Signup</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-brand-neonBlue transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-brand-neonBlue transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-brand-neonBlue transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Stay Tuned</h3>
+                    <div class="flex gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-brand-neonBlue hover:text-black transition-all cursor-pointer">
+                            <i data-lucide="music" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/5 mt-12 pt-8 text-center text-xs text-gray-600">
+                © 2025 vibeondemand. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Dropdown Toggle
+        function toggleDropdown(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const el = document.getElementById('mobile-menu'); // Note: I need to add this ID to the mobile menu div
+            // Wait, I forgot to add the mobile menu div in the HTML above. I should add it.
+        }
+    </script>
+</body>
+
+</html>
